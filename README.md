@@ -1,13 +1,33 @@
+<p align="center">
+  <a href="https://equipworks.org">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/EquipWorks/.github/main/banners/church-website-cms-dark.webp">
+      <img src="https://raw.githubusercontent.com/EquipWorks/.github/main/banners/church-website-cms-light.webp" width="100%" alt="Open-source church website CMS, an EquipWorks project">
+    </picture>
+  </a>
+</p>
+
 # Open-source church website CMS
 
-A multilingual church website your staff can update without a developer: sermons, events, bulletins, articles, prayer requests, and a block page builder.
+<p align="center">
+  <a href="https://demo.church4christ.org/en/sandbox"><b>Live demo</b></a> ·
+  <a href="https://github.com/EquipWorks/church4christ">Church4Christ</a> ·
+  <a href="https://github.com/EquipWorks/church4christ/blob/v1.9.0/docs/setup.md">Setup guide</a> ·
+  <a href="#中文简介">中文简介</a> ·
+  <a href="https://equipworks.org">EquipWorks</a>
+</p>
+
+[![Release](https://img.shields.io/badge/release-v1.9.0-317c67?labelColor=143c35)](https://github.com/EquipWorks/church4christ/releases/tag/v1.9.0)
+[![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-317c67?labelColor=143c35)](LICENSE)
+[![12 languages](https://img.shields.io/badge/languages-12-317c67?labelColor=143c35)](https://github.com/EquipWorks/church4christ/blob/v1.9.0/docs/i18n.md)
+[![Runs on Cloudflare Workers](https://img.shields.io/badge/runs%20on-Cloudflare%20Workers-416889?labelColor=143c35)](https://workers.cloudflare.com/)
+
+**A multilingual church website your staff can update without a developer: sermons, events, bulletins, articles, prayer requests, and a block page builder.**
 
 This repository is the **Website** edition of [Church4Christ](https://github.com/EquipWorks/church4christ), an open-source
 church management system and website. It contains no separate code: the quick start below
 installs Church4Christ v1.9.0 with only the Website features switched on (Bulletins, Sermons, Prayer Sheets, Prayer Wall, Events, Articles, Fellowships, Page Builder).
 Everything else stays off until you turn it on.
-
-**[Try the live demo](https://demo.church4christ.org/en/sandbox)** · [Main repository](https://github.com/EquipWorks/church4christ) · [Setup guide](https://github.com/EquipWorks/church4christ/blob/v1.9.0/docs/setup.md)
 
 ## What you get
 
@@ -101,12 +121,28 @@ main repository's [upgrade guide](https://github.com/EquipWorks/church4christ/bl
 本仓库是 [Church4Christ](https://github.com/EquipWorks/church4christ) 的单一功能版本，不包含另外的代码。按上面的快速开始安装后，
 得到的是完整的 Church4Christ v1.9.0，只预先开启了这一组功能；以后可以在「设置 → 模块」里开启更多功能。
 
-## Questions and issues
+Church4Christ 是 [EquipWorks](https://equipworks.org/cn) 的项目。EquipWorks 是一个以 AI 为原生开发方式的基督教技术事工，目前仍处于组织筹建阶段。
 
-Please open issues and questions in the [main repository](https://github.com/EquipWorks/church4christ/issues), where all the code
-lives. Report security problems privately through its
-[security advisories](https://github.com/EquipWorks/church4christ/security/advisories/new).
+## Contributing
+
+All the code lives in the main repository. Please open [issues and questions](https://github.com/EquipWorks/church4christ/issues)
+there, and read its [contributing guide](https://github.com/EquipWorks/church4christ/blob/main/CONTRIBUTING.md) before you send a
+pull request.
+
+## Security
+
+Please report a security problem privately, through
+[GitHub's private report form](https://github.com/EquipWorks/church4christ/security/advisories/new), not in a public issue.
 
 ## License
 
 [GNU GPL v3](LICENSE), the same license as Church4Christ.
+
+## About EquipWorks
+
+Church4Christ and its editions are a project of [EquipWorks](https://equipworks.org), an
+AI-native Christian technology ministry that equips churches, Christian ministries, and
+individuals with free and open-source technology to serve God’s Kingdom. EquipWorks is in its
+organizational formation stage.
+
+[All projects](https://equipworks.org/portfolio) · [How we work](https://equipworks.org/how-we-work) · [Get involved](https://equipworks.org/get-involved)
