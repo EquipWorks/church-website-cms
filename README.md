@@ -12,21 +12,21 @@
 <p align="center">
   <a href="https://demo.church4christ.org/en/sandbox"><b>Live demo</b></a> ·
   <a href="https://github.com/EquipWorks/church4christ">Church4Christ</a> ·
-  <a href="https://github.com/EquipWorks/church4christ/blob/v1.9.0/docs/setup.md">Setup guide</a> ·
+  <a href="https://github.com/EquipWorks/church4christ/blob/v1.9.1/docs/setup.md">Setup guide</a> ·
   <a href="#中文简介">中文简介</a> ·
   <a href="https://equipworks.org">EquipWorks</a>
 </p>
 
-[![Release](https://img.shields.io/badge/release-v1.9.0-317c67?labelColor=143c35)](https://github.com/EquipWorks/church4christ/releases/tag/v1.9.0)
+[![Release](https://img.shields.io/badge/release-v1.9.1-317c67?labelColor=143c35)](https://github.com/EquipWorks/church4christ/releases/tag/v1.9.1)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-317c67?labelColor=143c35)](LICENSE)
-[![12 languages](https://img.shields.io/badge/languages-12-317c67?labelColor=143c35)](https://github.com/EquipWorks/church4christ/blob/v1.9.0/docs/i18n.md)
+[![12 languages](https://img.shields.io/badge/languages-12-317c67?labelColor=143c35)](https://github.com/EquipWorks/church4christ/blob/v1.9.1/docs/i18n.md)
 [![Runs on Cloudflare Workers](https://img.shields.io/badge/runs%20on-Cloudflare%20Workers-416889?labelColor=143c35)](https://workers.cloudflare.com/)
 
 **A multilingual church website your staff can update without a developer: sermons, events, bulletins, articles, prayer requests, and a block page builder.**
 
 This repository is the **Website** edition of [Church4Christ](https://github.com/EquipWorks/church4christ), an open-source
 church management system and website. It contains no separate code: the quick start below
-installs Church4Christ v1.9.0 with only the Website features switched on (Bulletins, Sermons, Prayer Sheets, Prayer Wall, Events, Articles, Fellowships, Page Builder).
+installs Church4Christ v1.9.1 with only the Website features switched on (Bulletins, Sermons, Prayer Sheets, Prayer Wall, Events, Articles, Fellowships, Page Builder).
 Everything else stays off until you turn it on.
 
 ## What you get
@@ -44,13 +44,13 @@ Everything else stays off until you turn it on.
 
 ## Screenshots
 
-![The English home page](https://raw.githubusercontent.com/EquipWorks/church4christ/v1.9.0/docs/images/public/home-en.png)
+![The English home page](https://raw.githubusercontent.com/EquipWorks/church4christ/v1.9.1/docs/images/public/home-en.png)
 
-![The public sermon archive](https://raw.githubusercontent.com/EquipWorks/church4christ/v1.9.0/docs/images/public/sermons.png)
+![The public sermon archive](https://raw.githubusercontent.com/EquipWorks/church4christ/v1.9.1/docs/images/public/sermons.png)
 
-![The block page builder](https://raw.githubusercontent.com/EquipWorks/church4christ/v1.9.0/docs/images/admin/page-builder.png)
+![The block page builder](https://raw.githubusercontent.com/EquipWorks/church4christ/v1.9.1/docs/images/admin/page-builder.png)
 
-![The public events calendar](https://raw.githubusercontent.com/EquipWorks/church4christ/v1.9.0/docs/images/public/events.png)
+![The public events calendar](https://raw.githubusercontent.com/EquipWorks/church4christ/v1.9.1/docs/images/public/events.png)
 
 ## Try the live demo
 
@@ -62,7 +62,7 @@ You need [Git](https://git-scm.com/) and [Node.js](https://nodejs.org/) 26.14.0 
 These commands work in macOS and Linux terminals and in Windows PowerShell.
 
 ```bash
-git clone --depth 1 --branch v1.9.0 https://github.com/EquipWorks/church4christ.git my-church
+git clone --depth 1 --branch v1.9.1 https://github.com/EquipWorks/church4christ.git my-church
 cd my-church
 npm ci
 npm run onboard -- --preset website
@@ -94,16 +94,16 @@ computer, sign-in links print to the terminal instead of being emailed.
 This is the complete Church4Christ codebase with a focused starting point. When you are
 ready, an administrator can turn on more features (sermons, events, volunteers, groups,
 check-in, and more) in **Settings → Modules**, without reinstalling. Upgrades follow the
-main repository's [upgrade guide](https://github.com/EquipWorks/church4christ/blob/v1.9.0/docs/upgrade.md).
+main repository's [upgrade guide](https://github.com/EquipWorks/church4christ/blob/v1.9.1/docs/upgrade.md).
 
 ## Learn more
 
-- [Public site and themes](https://github.com/EquipWorks/church4christ/blob/v1.9.0/docs/features/public-site-and-themes.md)
-- [Sermons](https://github.com/EquipWorks/church4christ/blob/v1.9.0/docs/features/sermons.md)
-- [Bulletins](https://github.com/EquipWorks/church4christ/blob/v1.9.0/docs/features/bulletins.md)
-- [Page builder](https://github.com/EquipWorks/church4christ/blob/v1.9.0/docs/features/page-builder.md)
-- [Prayer wall](https://github.com/EquipWorks/church4christ/blob/v1.9.0/docs/features/prayer-wall.md)
-- [Putting it online with Cloudflare](https://github.com/EquipWorks/church4christ/blob/v1.9.0/docs/setup.md)
+- [Public site and themes](https://github.com/EquipWorks/church4christ/blob/v1.9.1/docs/features/public-site-and-themes.md)
+- [Sermons](https://github.com/EquipWorks/church4christ/blob/v1.9.1/docs/features/sermons.md)
+- [Bulletins](https://github.com/EquipWorks/church4christ/blob/v1.9.1/docs/features/bulletins.md)
+- [Page builder](https://github.com/EquipWorks/church4christ/blob/v1.9.1/docs/features/page-builder.md)
+- [Prayer wall](https://github.com/EquipWorks/church4christ/blob/v1.9.1/docs/features/prayer-wall.md)
+- [Putting it online with Cloudflare](https://github.com/EquipWorks/church4christ/blob/v1.9.1/docs/setup.md)
 
 ## 中文简介
 
@@ -119,7 +119,7 @@ main repository's [upgrade guide](https://github.com/EquipWorks/church4christ/bl
 - 同工用邮件链接登录，无需密码。
 
 本仓库是 [Church4Christ](https://github.com/EquipWorks/church4christ) 的单一功能版本，不包含另外的代码。按上面的快速开始安装后，
-得到的是完整的 Church4Christ v1.9.0，只预先开启了这一组功能；以后可以在「设置 → 模块」里开启更多功能。
+得到的是完整的 Church4Christ v1.9.1，只预先开启了这一组功能；以后可以在「设置 → 模块」里开启更多功能。
 
 Church4Christ 是 [EquipWorks](https://equipworks.org/cn) 的项目。EquipWorks 是一个以 AI 为原生开发方式的基督教技术事工，目前仍处于组织筹建阶段。
 

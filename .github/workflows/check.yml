@@ -1,0 +1,95 @@
+name: Check
+
+# This repository holds only documentation that pins one Church4Christ release.
+# Check that the pin is consistent and that nothing it links to is missing.
+# This file is the same in every edition repository.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check version pin and links
+        shell: node {0}
+        run: |
+          const { execFileSync } = require('node:child_process');
+          const { existsSync, mkdtempSync, readFileSync } = require('node:fs');
+          const { tmpdir } = require('node:os');
+          const { join } = require('node:path');
+
+          const MAIN = 'EquipWorks/church4christ';
+          const problems = [];
+          const check = (ok, message) => { if (!ok) problems.push(message); };
+          const finish = () => {
+            for (const problem of problems) console.log(`::error::${problem}`);
+            process.exit(problems.length ? 1 : 0);
+          };
+
+          // 1. edition.json is valid.
+          let edition;
+          try {
+            edition = JSON.parse(readFileSync('edition.json', 'utf8')) ?? {};
+          } catch (error) {
+            check(false, `edition.json cannot be read: ${error.message}`);
+            finish();
+          }
+          const { version } = edition;
+          check(edition.mainRepo === MAIN, `edition.json: mainRepo must be ${MAIN}`);
+          check(/^v\d+\.\d+\.\d+$/.test(version), 'edition.json: version must look like v1.2.3');
+          for (const key of ['preset', 'homepage', 'description']) check(typeof edition[key] === 'string' && edition[key], `edition.json: ${key} is missing`);
+          check(Array.isArray(edition.topics) && edition.topics.length, 'edition.json: topics are missing');
+          if (problems.length) finish();
+
+          // 2. The pinned tag exists. Fetch file names only, for the tag and for main.
+          const repo = mkdtempSync(join(tmpdir(), 'main-repo-'));
+          const git = (...args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', maxBuffer: 2 ** 26 });
+          git('clone', '--quiet', '--bare', '--depth=1', '--branch=main', '--filter=blob:none', `https://github.com/${MAIN}.git`, '.');
+          try {
+            git('fetch', '--quiet', '--depth=1', 'origin', 'tag', version);
+          } catch {
+            check(false, `Tag ${version} could not be fetched from ${MAIN}`);
+            finish();
+          }
+          const list = (ref) => new Set(git('ls-tree', '-rtz', '--name-only', ref).split('\0'));
+          const files = { [version]: list(`refs/tags/${version}`), main: list('refs/heads/main') };
+          const { presets } = JSON.parse(git('show', `refs/tags/${version}:config/capabilities.json`));
+          check(Object.hasOwn(presets, edition.preset), `edition.json: ${version} has no preset "${edition.preset}"`);
+
+          for (const name of ['README.md', 'AGENTS.md', 'edition.json']) {
+            const text = readFileSync(name, 'utf8');
+
+            // 3. Every version is the pinned one, apart from the Node.js requirement.
+            const versions = text.replace(/Node\.js\S* [\d.]+/g, '').match(/v?\d+\.\d+\.\d+/g) ?? [];
+            check(versions.length, `${name}: does not mention a version`);
+            for (const found of versions) check(found === version, `${name}: says ${found}, but edition.json pins ${version}`);
+
+            // 4. Files linked in the main repository exist at the tag (or on main, where the link says main).
+            const inMain = [...text.matchAll(/https:\/\/(?:github\.com\/EquipWorks\/church4christ\/(?:blob|tree|raw)|raw\.githubusercontent\.com\/EquipWorks\/church4christ)\/([^/\s]+)\/([^\s)"'`#?]+)/g)];
+            for (const [url, ref, path] of inMain) check(files[ref]?.has(decodeURI(path)), `${name}: broken link ${url}`);
+
+            // 5. Relative links point to a file here, or to a heading on the same page.
+            const headings = [...text.matchAll(/^#+ (.+?)\s*$/gm)].map(([, heading]) =>
+              heading.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-'));
+            const relative = [...text.matchAll(/\]\(([^)\s]+)|\b(?:href|src|srcset)="([^"]+)"/g)]
+              .map(([, markdown, html]) => decodeURI(markdown ?? html)).filter((link) => !/^[a-z]+:/i.test(link));
+            for (const link of relative) {
+              const [path, heading] = link.split('#');
+              check(path ? existsSync(join('.', path)) : headings.includes(heading), `${name}: broken link ${link}`);
+            }
+
+            if (name === 'README.md') check(inMain.length && relative.length, `${name}: no links found to check`);
+            console.log(`${name}: ${versions.length} versions, ${inMain.length} main repository links, ${relative.length} relative links`);
+          }
+          finish();
